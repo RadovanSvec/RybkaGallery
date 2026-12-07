@@ -454,3 +454,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+try:
+    from PIL import Image, ImageOps, ExifTags
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
