@@ -4,6 +4,7 @@ import {
   ExternalLink,
   Instagram,
   Maximize2,
+  Play,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
@@ -23,6 +24,7 @@ interface CatalogGridProps {
   onSelectArtwork: (artwork: Artwork) => void;
   onOpenAR: (artwork: Artwork) => void;
   onEnter3DGallery: (initialRoom?: 0 | 1 | 2, focusArtworkId?: string) => void;
+  onEnter3DAutoTour?: () => void;
   onOpenAdmin: () => void;
 }
 
@@ -36,6 +38,7 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
   onSelectArtwork,
   onOpenAR,
   onEnter3DGallery,
+  onEnter3DAutoTour,
   onOpenAdmin,
 }) => {
   const { lang } = useLanguage();
@@ -90,6 +93,28 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                 {isEn ? 'Artist:' : 'Autor:'}{' '}
                 <strong className="text-[#18181B] font-medium">{profile.authorName}</strong>
               </span>
+              {profile.behanceUrl && (
+                <a
+                  href={profile.behanceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#18181B] font-medium hover:underline"
+                >
+                  <span>Behance</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {profile.websiteUrl && (
+                <a
+                  href={profile.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#18181B] font-medium hover:underline"
+                >
+                  <span>{profile.websiteUrl.replace(/^https?:\/\//, '')}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
               {profile.instagramUrl && (
                 <a
                   href={profile.instagramUrl}
@@ -98,14 +123,14 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                   className="inline-flex items-center gap-1.5 text-[#18181B] font-medium hover:underline"
                 >
                   <Instagram className="w-3.5 h-3.5" />
-                  <span>{isEn ? '@platenko.akryl on Instagram' : '@platenko.akryl na Instagrame'}</span>
+                  <span>Instagram</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+          <div className="lg:col-span-4 flex flex-col gap-2.5 justify-end">
             <button
               type="button"
               onClick={() => onEnter3DGallery(0)}
@@ -114,6 +139,19 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
               <Box className="w-4 h-4" />
               <span>{isEn ? 'Enter 3-Hall 3D Gallery' : 'Vstúpiť do 3-izbovej 3D Galérie'}</span>
             </button>
+
+            {onEnter3DAutoTour && (
+              <button
+                type="button"
+                onClick={onEnter3DAutoTour}
+                className="py-2.5 px-4 bg-white border border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-medium uppercase tracking-wider transition flex items-center justify-center gap-2"
+              >
+                <Play className="w-3.5 h-3.5" />
+                <span>
+                  {isEn ? '3D Guided Auto-Tour' : 'Automatická 3D prehliadka'}
+                </span>
+              </button>
+            )}
 
             <div className="grid grid-cols-3 gap-1.5 text-center">
               {ROOM_DEFINITIONS.map((r) => {
@@ -331,8 +369,8 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                           className="p-1.5 text-[#71717A] hover:text-[#18181B] border border-[#E4E4E0] bg-white transition"
                           title={
                             isEn
-                              ? 'View post on Instagram (@platenko.akryl)'
-                              : 'Zobraziť príspevok na Instagrame (@platenko.akryl)'
+                              ? 'View source post'
+                              : 'Zobraziť pôvodný príspevok'
                           }
                         >
                           <Instagram className="w-3.5 h-3.5" />
@@ -383,6 +421,34 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
               ? 'Virtual Gallery, 3D Exhibition & WebAR 1:1'
               : 'Virtuálna galéria, 3D expozícia & WebAR 1:1'}
           </span>
+          {profile.behanceUrl && (
+            <>
+              <span>•</span>
+              <a
+                href={profile.behanceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#18181B] underline inline-flex items-center gap-1"
+              >
+                Behance
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </>
+          )}
+          {profile.websiteUrl && (
+            <>
+              <span>•</span>
+              <a
+                href={profile.websiteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#18181B] underline inline-flex items-center gap-1"
+              >
+                {profile.websiteUrl.replace(/^https?:\/\//, '')}
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </>
+          )}
           {profile.instagramUrl && (
             <>
               <span>•</span>
@@ -392,7 +458,7 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                 rel="noreferrer"
                 className="hover:text-[#18181B] underline inline-flex items-center gap-1"
               >
-                Instagram @platenko.akryl
+                Instagram
                 <ExternalLink className="w-3 h-3" />
               </a>
             </>

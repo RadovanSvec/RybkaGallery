@@ -182,7 +182,7 @@ export const GalleryHub: React.FC<GalleryHubProps> = ({
       <header className="border-b border-[#E4E4E0] bg-white/80 backdrop-blur px-6 md:px-12 py-5 flex items-center justify-between gap-3">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#71717A] block">
-            gallery.trusik.link
+            Silvia Švecová
           </span>
           <h1 className="font-serif text-xl md:text-2xl font-medium tracking-tight text-[#18181B]">
             {isEn
@@ -229,16 +229,6 @@ export const GalleryHub: React.FC<GalleryHubProps> = ({
               </span>
             </button>
           )}
-
-          <a
-            href="https://trusik.link"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono border border-[#E4E4E0] bg-white hover:border-[#18181B] transition"
-          >
-            <span>trusik.link</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
 
           <button
             type="button"
@@ -304,7 +294,7 @@ export const GalleryHub: React.FC<GalleryHubProps> = ({
 
       {/* Footer */}
       <footer className="border-t border-[#E4E4E0] bg-white/60 px-6 md:px-12 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#71717A]">
-        <span>© {new Date().getFullYear()} gallery.trusik.link — Plátenko Akryl & MajoT</span>
+        <span>© {new Date().getFullYear()} Silvia Švecová — Virtuálna Galéria</span>
         <span>
           {isEn
             ? '3D Architectural Gallery • WebAR 1:1 • White-Cube Catalog'

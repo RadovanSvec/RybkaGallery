@@ -340,8 +340,8 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
       subtitle: newProfileSubtitle.trim() || 'Autorská kolekcia diel',
       authorName: newProfileName.trim(),
       bio: 'Kurátorský výber originálnych diel a fotografií.',
-      instagramUrl: 'https://www.instagram.com/platenko.akryl?obrf=bXBqMXFpdWI4d2lv',
-      contactEmail: 'info@galeria.sk',
+      instagramUrl: '',
+      contactEmail: 'info@siskart.eu',
       defaultMounting: newProfileMounting,
       defaultCategory: newProfileCategory,
       defaultDepthCm: newProfileMounting === 'canvas' ? 4 : 3,
@@ -514,7 +514,7 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
               onClick={() => {
                 if (
                   window.confirm(
-                    'Obnoviť predvolené ukážkové dáta galérie (@platenko.akryl + majot - photography)?'
+                    'Obnoviť predvolené dáta galérie Silvia Švecová?'
                   )
                 ) {
                   const res = resetGalleryStoreToDefaults();
@@ -595,22 +595,24 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
           </div>
           <div>
             <span className="text-[#71717A] uppercase tracking-wider block mb-1">
-              Predvolená adjustácia & Instagram
+              Predvolená adjustácia & Odkazy
             </span>
             <p className="font-medium">
               {activeProfile.defaultMounting === 'passepartout'
-                ? 'Pasparta + Rám (Umelecká fotografia)'
+                ? 'Pasparta + Rám (Archívna tlač / Fotokoláž)'
                 : `Plátno (Hĺbka ${activeProfile.defaultDepthCm} cm)`}
             </p>
-            <a
-              href={activeProfile.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#18181B] underline mt-1"
-            >
-              Instagram profil autora
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            {(activeProfile.behanceUrl || activeProfile.instagramUrl) && (
+              <a
+                href={activeProfile.behanceUrl || activeProfile.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[#18181B] underline mt-1"
+              >
+                {activeProfile.behanceUrl ? 'Behance portfólio autorky' : 'Instagram profil autora'}
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
           </div>
           <div>
             <span className="text-[#71717A] uppercase tracking-wider block mb-1">
@@ -1312,7 +1314,7 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
                       onChange={(e) =>
                         setEditingArtwork({ ...editingArtwork, instagramUrl: e.target.value })
                       }
-                      placeholder="https://www.instagram.com/platenko.akryl?obrf=bXBqMXFpdWI4d2lv"
+                      placeholder="https://www.behance.net/silviasvec1345"
                       className="flex-1 px-3 py-2 border border-[#E4E4E0] text-sm font-mono"
                     />
                     {editingArtwork.instagramUrl && (

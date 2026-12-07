@@ -1,14 +1,10 @@
 import { Artwork } from '../types/gallery';
 
 export function build3DArtworkShareUrl(artwork: Pick<Artwork, 'id' | 'profileId'>): string {
-  const isLocal =
-    typeof window !== 'undefined' &&
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  const origin = isLocal
-    ? 'https://gallery.trusik.link'
-    : typeof window !== 'undefined'
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
-      : 'https://gallery.trusik.link';
+      : 'https://gallery.local';
 
   const url = new URL(`${origin}/`);
   url.searchParams.set('profil', artwork.profileId);

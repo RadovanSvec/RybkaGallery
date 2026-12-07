@@ -4,8 +4,8 @@ import { PRIVATE_ARTWORKS, PRIVATE_PROFILES } from '../data/privateGalleries';
 import { Artwork, Profile } from '../types/gallery';
 import { generateProceduralArtworkDataUrl } from '../utils/proceduralFallbackArt';
 
-const STORAGE_PROFILES_KEY = 'gallery_cms_profiles_v2';
-const STORAGE_ARTWORKS_KEY = 'gallery_cms_artworks_v5';
+const STORAGE_PROFILES_KEY = 'gallery_cms_profiles_v3';
+const STORAGE_ARTWORKS_KEY = 'gallery_cms_artworks_v6';
 const IDB_NAME = 'GalleryCMSMediaDB';
 const IDB_STORE = 'images';
 const IDB_VERSION = 1;

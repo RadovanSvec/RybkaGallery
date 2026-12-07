@@ -100,19 +100,12 @@ const PROFILE_EN_TRANSLATIONS: Record<
   string,
   Pick<Profile, 'subtitle' | 'bio' | 'exhibitionTitle' | 'exhibitionCuratorNote'>
 > = {
-  'platenko-akryl': {
-    subtitle: 'Abstract Acrylic Painting',
-    bio: 'Visual artist working with acrylic on canvas, combining acrylic pouring techniques, subtle airbrush transitions, structural pastes, and precise geometry. A graduate in biophysics and molecular physics from FMFI UK in Bratislava, connecting scientific thought, quantum physics, cosmology, and the balance of opposites.',
-    exhibitionTitle: 'Symmetry, Entropy & Color Charge',
+  'silvia-svecova': {
+    subtitle: 'Photo Collage, Drawing & Experimental Works',
+    bio: 'Slovak visual artist, illustrator, and graphic designer originally from Prešov, creating in her studio in Častá. Her practice bridges original photography, symmetrical botanical and landscape photo collages, linear drawing on paper, acrylic painting, and mixed-media studies exploring the rhythm of nature, light, and inner balance.',
+    exhibitionTitle: 'Reflections of Nature, Light & Rhythm',
     exhibitionCuratorNote:
-      'An original collection of acrylic paintings on deep primed canvas by @platenko.akryl. Each work explores the visual dialogue between the hydrodynamics of poured acrylic and the geometry of force lines.',
-  },
-  majot: {
-    subtitle: 'Original Photography & Drone Aerials (trusik.link)',
-    bio: 'Original night, landscape, and aerial drone photography from Slovakia and around the world (trusik.link). Prints are mounted either in a deep museum passe-partout with an oak or aluminum frame, or as large-format canvas prints.',
-    exhibitionTitle: 'Night Light, Landscape & Perspectives from Above',
-    exhibitionCuratorNote:
-      'A curated selection of photographs from the trusik.link portfolio presented in two collector finishes: archival pigment print in museum passe-partout and gallery canvas print.',
+      'A retrospective virtual exhibition of works by Silvia Švecová (2019–2024). The collection brings together symmetrical photo-collage series, intimate drawings on paper, acrylic paintings on canvas, and experimental visual studies inspired by Slovak rivers, forests, and salt streams.',
   },
 };
 
@@ -132,20 +125,20 @@ export function getLocalizedRoom(
       0: {
         name: 'Sála 1 — Vstupná sála (Hlavná expozícia)',
         shortName: 'Sála 1',
-        subtitle: 'Hlavná expozícia & ústredné diela',
-        dimensionsLabel: '10,0 × 8,0 m • strop 4,2 m',
+        subtitle: 'Botanické fotokoláže & prírodné zrkadlenia',
+        dimensionsLabel: '20,0 × 9,0 m • strop 4,2 m',
       },
       1: {
-        name: 'Sála 2 — Komorná sála (Menšie formáty & série)',
+        name: 'Sála 2 — Komorná sála (Kresby, maľba & štúdie)',
         shortName: 'Sála 2',
-        subtitle: 'Komorné formáty, štúdie a ucelené série',
-        dimensionsLabel: '7,0 × 7,0 m • strop 4,2 m',
+        subtitle: 'Kresby na papieri, akryl & kombinované techniky',
+        dimensionsLabel: '16,0 × 8,0 m • strop 4,2 m',
       },
       2: {
-        name: 'Sála 3 — Svetelná galéria (Veľké formáty)',
+        name: 'Sála 3 — Svetelná galéria (Voda, svetlo & cykly)',
         shortName: 'Sála 3',
-        subtitle: 'Veľkoformátové diela so stropným svetlíkom',
-        dimensionsLabel: '9,0 × 6,5 m • strop 4,2 m',
+        subtitle: 'Svetelné kompozície & cykly so stropným svetlíkom',
+        dimensionsLabel: '18,0 × 7,5 m • strop 4,2 m',
       },
     };
     return sk[roomIndex];
@@ -154,20 +147,20 @@ export function getLocalizedRoom(
     0: {
       name: 'Hall 1 — Entrance Hall (Main Exhibition)',
       shortName: 'Hall 1',
-      subtitle: 'Main exhibition & centerpiece works',
-      dimensionsLabel: '10.0 × 8.0 m • ceiling 4.2 m',
+      subtitle: 'Botanical photo collages & natural reflections',
+      dimensionsLabel: '20.0 × 9.0 m • ceiling 4.2 m',
     },
     1: {
-      name: 'Hall 2 — Intimate Wing (Small Formats & Series)',
+      name: 'Hall 2 — Intimate Wing (Drawings, Painting & Studies)',
       shortName: 'Hall 2',
-      subtitle: 'Intimate formats, studies & cohesive series',
-      dimensionsLabel: '7.0 × 7.0 m • ceiling 4.2 m',
+      subtitle: 'Drawings on paper, acrylic & mixed media',
+      dimensionsLabel: '16.0 × 8.0 m • ceiling 4.2 m',
     },
     2: {
-      name: 'Hall 3 — Skylight Gallery (Large Formats)',
+      name: 'Hall 3 — Skylight Gallery (Water, Light & Series)',
       shortName: 'Hall 3',
-      subtitle: 'Large-format works under overhead skylight',
-      dimensionsLabel: '9.0 × 6.5 m • ceiling 4.2 m',
+      subtitle: 'Luminous series under overhead skylight',
+      dimensionsLabel: '18.0 × 7.5 m • ceiling 4.2 m',
     },
   };
   return en[roomIndex];

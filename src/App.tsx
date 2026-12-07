@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Box, Grid, Instagram, Settings } from 'lucide-react';
+import { ArrowLeft, Box, ExternalLink, Grid, Instagram, Settings } from 'lucide-react';
 import { Artwork, Profile } from './types/gallery';
 import {
   hydrateIdbImages,
@@ -48,17 +48,16 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
 
-    let view: ViewMode = 'hub';
-    const hasProfileQuery = params.has('profil');
+    let view: ViewMode = 'catalog';
     if (path === '/admin' || params.get('view') === 'admin') {
       view = 'admin';
     } else if (path === '/3d' || params.get('view') === '3d') {
       view = '3d';
-    } else if (hasProfileQuery || params.has('dielo') || params.get('ar') === '1') {
-      view = 'catalog';
+    } else if (params.get('view') === 'hub') {
+      view = 'hub';
     }
 
-    const profilParam = params.get('profil') || 'platenko-akryl';
+    const profilParam = params.get('profil') || 'silvia-svecova';
     const dieloParam = params.get('dielo');
     const arParam = params.get('ar') === '1';
 
@@ -250,6 +249,8 @@ export const App: React.FC = () => {
     saveArtworks(next);
   };
 
+  const isSingleArtist = visibleProfiles.length <= 1 && !hasPrivateGalleries;
+
   if (viewMode === 'admin') {
     const visibleIds = new Set(visibleProfiles.map((p) => p.id));
     return (
@@ -260,12 +261,12 @@ export const App: React.FC = () => {
         onSelectProfile={setActiveProfileId}
         onUpdateProfiles={handleUpdateProfiles}
         onUpdateArtworks={handleUpdateArtworks}
-        onExitAdmin={() => setViewMode('hub')}
+        onExitAdmin={() => setViewMode(isSingleArtist ? 'catalog' : 'hub')}
       />
     );
   }
 
-  if (viewMode === 'hub') {
+  if (viewMode === 'hub' && !isSingleArtist) {
     return (
       <>
         <GalleryHub
@@ -321,20 +322,22 @@ export const App: React.FC = () => {
       {/* Top White-Cube Exhibition Header */}
       <header className="sticky top-0 z-30 bg-[#F8F8F6]/95 backdrop-blur border-b border-[#E4E4E0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-          {/* Left: Hub Back Button + Brand & Profile Switcher */}
+          {/* Left: Optional Hub Back Button + Brand & Profile Switcher */}
           <div className="flex items-center gap-4 overflow-x-auto py-1">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedArtworkId(null);
-                setViewMode('hub');
-              }}
-              className="px-2.5 py-1.5 text-xs font-mono border border-[#E4E4E0] bg-white hover:border-[#18181B] text-[#71717A] hover:text-[#18181B] inline-flex items-center gap-1 shrink-0 transition"
-              title={isEn ? 'Back to gallery hub' : 'Späť na rázcestník galérií'}
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{isEn ? 'Hub' : 'Rázcestník'}</span>
-            </button>
+            {!isSingleArtist && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedArtworkId(null);
+                  setViewMode('hub');
+                }}
+                className="px-2.5 py-1.5 text-xs font-mono border border-[#E4E4E0] bg-white hover:border-[#18181B] text-[#71717A] hover:text-[#18181B] inline-flex items-center gap-1 shrink-0 transition"
+                title={isEn ? 'Back to gallery hub' : 'Späť na rázcestník galérií'}
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{isEn ? 'Hub' : 'Rázcestník'}</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -352,34 +355,38 @@ export const App: React.FC = () => {
               </span>
             </button>
 
-            <div className="h-5 w-px bg-[#E4E4E0] hidden sm:block" />
+            {!isSingleArtist && (
+              <>
+                <div className="h-5 w-px bg-[#E4E4E0] hidden sm:block" />
 
-            {/* Multi-Profile Switcher Pills */}
-            <nav
-              aria-label={isEn ? 'Profile selector' : 'Výber profilu'}
-              className="flex items-center bg-white border border-[#E4E4E0] p-0.5 shrink-0"
-            >
-              {visibleProfiles.map((prof) => {
-                const isActive = prof.id === activeProfile.id;
-                return (
-                  <button
-                    key={prof.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveProfileId(prof.id);
-                      setSelectedArtworkId(null);
-                    }}
-                    className={`px-3 py-1.5 text-xs font-medium transition whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#18181B] text-white'
-                        : 'text-[#71717A] hover:text-[#18181B]'
-                    }`}
-                  >
-                    {prof.name}
-                  </button>
-                );
-              })}
-            </nav>
+                {/* Multi-Profile Switcher Pills */}
+                <nav
+                  aria-label={isEn ? 'Profile selector' : 'Výber profilu'}
+                  className="flex items-center bg-white border border-[#E4E4E0] p-0.5 shrink-0"
+                >
+                  {visibleProfiles.map((prof) => {
+                    const isActive = prof.id === activeProfile.id;
+                    return (
+                      <button
+                        key={prof.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveProfileId(prof.id);
+                          setSelectedArtworkId(null);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-medium transition whitespace-nowrap ${
+                          isActive
+                            ? 'bg-[#18181B] text-white'
+                            : 'text-[#71717A] hover:text-[#18181B]'
+                        }`}
+                      >
+                        {prof.name}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </>
+            )}
           </div>
 
           {/* Right: 2D Catalog / 3D Gallery / Language / Instagram / Admin */}
@@ -416,13 +423,26 @@ export const App: React.FC = () => {
 
             <LanguageSwitcher compact />
 
+            {activeProfile.behanceUrl && (
+              <a
+                href={activeProfile.behanceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-[#E4E4E0] hover:border-[#18181B] text-xs font-mono text-[#18181B] transition"
+                title={`Behance — ${activeProfile.authorName}`}
+              >
+                <span>Behance</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+
             {activeProfile.instagramUrl && (
               <a
                 href={activeProfile.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 bg-white border border-[#E4E4E0] hover:border-[#18181B] text-[#18181B] transition"
-                title="Instagram @platenko.akryl"
+                title={`Instagram — ${activeProfile.authorName}`}
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -454,6 +474,13 @@ export const App: React.FC = () => {
           onEnter3DGallery={(roomIdx = 0, focusId) => {
             setThreeInitialRoom(roomIdx);
             setThreeFocusArtworkId(focusId || null);
+            setThreeAutoTour(false);
+            setViewMode('3d');
+          }}
+          onEnter3DAutoTour={() => {
+            setThreeInitialRoom(0);
+            setThreeFocusArtworkId(null);
+            setThreeAutoTour(true);
             setViewMode('3d');
           }}
           onOpenAdmin={() => setViewMode('admin')}

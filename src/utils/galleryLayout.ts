@@ -9,9 +9,9 @@ export interface WallSlot {
 }
 
 const ROOM_MAX_CAPACITY: Record<0 | 1 | 2, number> = {
-  0: 18,
-  1: 17,
-  2: 16,
+  0: 40,
+  1: 38,
+  2: 40,
 };
 
 function distributeAcrossSpan(start: number, end: number, count: number): number[] {
@@ -71,81 +71,104 @@ export function buildEvenRoomSlots(roomIndex: 0 | 1 | 2, rawCount: number): Wall
   const slots: WallSlot[] = [];
 
   if (roomIndex === 0) {
-    // Sála 1 (Central Hall: x in [-5, 5], z in [-4, 4])
-    // Long walls comfortably hold up to 6 each (12 total) before using the 4 portal piers;
-    // above 16, long walls expand up to 7 each.
-    const mainCapacity = count <= 16 ? 12 : 14;
+    // Sála 1 (Central Hall: x in [-10, 10], z in [-4.5, 4.5])
+    const mainCapacity = count <= 34 ? Math.min(count, 30) : 34;
     const mainCount = Math.min(count, mainCapacity);
     const pierCount = count - mainCount;
     const nNorth = Math.ceil(mainCount / 2);
     const nSouth = Math.floor(mainCount / 2);
 
-    for (const x of distributeAcrossSpan(-4.5, 4.5, nNorth)) {
-      slots.push({ x, z: -3.84, rotY: 0, nx: 0, nz: 1 });
+    for (const x of distributeAcrossSpan(-9.4, 9.4, nNorth)) {
+      slots.push({ x, z: -4.34, rotY: 0, nx: 0, nz: 1 });
     }
-    for (const x of distributeAcrossSpan(4.5, -4.5, nSouth)) {
-      slots.push({ x, z: 3.84, rotY: Math.PI, nx: 0, nz: -1 });
+    for (const x of distributeAcrossSpan(9.4, -9.4, nSouth)) {
+      slots.push({ x, z: 4.34, rotY: Math.PI, nx: 0, nz: -1 });
     }
 
-    const pierOrder: WallSlot[] = [
-      { x: 4.84, z: -2.65, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-North
-      { x: -4.84, z: 2.65, rotY: Math.PI / 2, nx: 1, nz: 0 },   // West-South
-      { x: 4.84, z: 2.65, rotY: -Math.PI / 2, nx: -1, nz: 0 },  // East-South
-      { x: -4.84, z: -2.65, rotY: Math.PI / 2, nx: 1, nz: 0 },  // West-North
+    const singlePierOrder: WallSlot[] = [
+      { x: 9.84, z: -2.9, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-North
+      { x: -9.84, z: 2.9, rotY: Math.PI / 2, nx: 1, nz: 0 }, // West-South
+      { x: 9.84, z: 2.9, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-South
+      { x: -9.84, z: -2.9, rotY: Math.PI / 2, nx: 1, nz: 0 }, // West-North
     ];
-    for (let i = 0; i < pierCount; i++) {
-      slots.push(pierOrder[i]);
+    const doublePierOrder: WallSlot[] = [
+      { x: 9.84, z: -3.65, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: 9.84, z: -2.15, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: -9.84, z: 3.65, rotY: Math.PI / 2, nx: 1, nz: 0 },
+      { x: -9.84, z: 2.15, rotY: Math.PI / 2, nx: 1, nz: 0 },
+      { x: 9.84, z: 2.15, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: 9.84, z: 3.65, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: -9.84, z: -2.15, rotY: Math.PI / 2, nx: 1, nz: 0 },
+      { x: -9.84, z: -3.65, rotY: Math.PI / 2, nx: 1, nz: 0 },
+    ];
+    const pierSource = pierCount <= 4 ? singlePierOrder : doublePierOrder;
+    for (let i = 0; i < Math.min(pierCount, pierSource.length); i++) {
+      slots.push(pierSource[i]);
     }
     return slots;
   }
 
   if (roomIndex === 1) {
-    // Sála 2 (West Wing: x in [-12, -5], z in [-3.5, 3.5])
-    const mainCount = Math.min(count, 15);
+    // Sála 2 (West Wing: x in [-26, -10], z in [-4.0, 4.0])
+    const mainCount = Math.min(count, 34);
     const pierCount = count - mainCount;
-    const [nNorth, nWest, nSouth] = splitThreeWallsEvenly(mainCount, 5, true);
+    const [nNorth, nWest, nSouth] = splitThreeWallsEvenly(mainCount, 6, true);
 
-    for (const x of distributeAcrossSpan(-11.625, -5.375, nNorth)) {
-      slots.push({ x, z: -3.34, rotY: 0, nx: 0, nz: 1 });
+    for (const x of distributeAcrossSpan(-25.35, -10.65, nNorth)) {
+      slots.push({ x, z: -3.84, rotY: 0, nx: 0, nz: 1 });
     }
-    for (const z of distributeAcrossSpan(3.0, -3.0, nWest)) {
-      slots.push({ x: -11.84, z, rotY: Math.PI / 2, nx: 1, nz: 0 });
+    for (const z of distributeAcrossSpan(3.35, -3.35, nWest)) {
+      slots.push({ x: -25.84, z, rotY: Math.PI / 2, nx: 1, nz: 0 });
     }
-    for (const x of distributeAcrossSpan(-5.375, -11.625, nSouth)) {
-      slots.push({ x, z: 3.34, rotY: Math.PI, nx: 0, nz: -1 });
+    for (const x of distributeAcrossSpan(-10.65, -25.35, nSouth)) {
+      slots.push({ x, z: 3.84, rotY: Math.PI, nx: 0, nz: -1 });
     }
 
-    const pierOrder: WallSlot[] = [
-      { x: -5.16, z: 2.4, rotY: -Math.PI / 2, nx: -1, nz: 0 },  // East-South
-      { x: -5.16, z: -2.4, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-North
+    const singlePierOrder: WallSlot[] = [
+      { x: -10.16, z: 2.65, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-South
+      { x: -10.16, z: -2.65, rotY: -Math.PI / 2, nx: -1, nz: 0 }, // East-North
     ];
-    for (let i = 0; i < pierCount; i++) {
-      slots.push(pierOrder[i]);
+    const doublePierOrder: WallSlot[] = [
+      { x: -10.16, z: 3.25, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: -10.16, z: 2.05, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: -10.16, z: -2.05, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+      { x: -10.16, z: -3.25, rotY: -Math.PI / 2, nx: -1, nz: 0 },
+    ];
+    const pierSource = pierCount <= 2 ? singlePierOrder : doublePierOrder;
+    for (let i = 0; i < Math.min(pierCount, pierSource.length); i++) {
+      slots.push(pierSource[i]);
     }
     return slots;
   }
 
-  // Sála 3 (East Wing: x in [5, 14], z in [-3.25, 3.25])
-  const mainCount = Math.min(count, 14);
+  // Sála 3 (East Wing: x in [10, 28], z in [-3.75, 3.75])
+  const mainCount = Math.min(count, 36);
   const pierCount = count - mainCount;
-  const [nNorth, nEast, nSouth] = splitThreeWallsEvenly(mainCount, 4, true);
+  const [nNorth, nEast, nSouth] = splitThreeWallsEvenly(mainCount, 6, true);
 
-  for (const x of distributeAcrossSpan(5.5, 13.5, nNorth)) {
-    slots.push({ x, z: -3.09, rotY: 0, nx: 0, nz: 1 });
+  for (const x of distributeAcrossSpan(10.65, 27.35, nNorth)) {
+    slots.push({ x, z: -3.59, rotY: 0, nx: 0, nz: 1 });
   }
-  for (const z of distributeAcrossSpan(-2.8, 2.8, nEast)) {
-    slots.push({ x: 13.84, z, rotY: -Math.PI / 2, nx: -1, nz: 0 });
+  for (const z of distributeAcrossSpan(-3.1, 3.1, nEast)) {
+    slots.push({ x: 27.84, z, rotY: -Math.PI / 2, nx: -1, nz: 0 });
   }
-  for (const x of distributeAcrossSpan(13.5, 5.5, nSouth)) {
-    slots.push({ x, z: 3.09, rotY: Math.PI, nx: 0, nz: -1 });
+  for (const x of distributeAcrossSpan(27.35, 10.65, nSouth)) {
+    slots.push({ x, z: 3.59, rotY: Math.PI, nx: 0, nz: -1 });
   }
 
-  const pierOrder: WallSlot[] = [
-    { x: 5.16, z: -2.3, rotY: Math.PI / 2, nx: 1, nz: 0 }, // West-North
-    { x: 5.16, z: 2.3, rotY: Math.PI / 2, nx: 1, nz: 0 },  // West-South
+  const singlePierOrder: WallSlot[] = [
+    { x: 10.16, z: -2.52, rotY: Math.PI / 2, nx: 1, nz: 0 }, // West-North
+    { x: 10.16, z: 2.52, rotY: Math.PI / 2, nx: 1, nz: 0 }, // West-South
   ];
-  for (let i = 0; i < pierCount; i++) {
-    slots.push(pierOrder[i]);
+  const doublePierOrder: WallSlot[] = [
+    { x: 10.16, z: -1.95, rotY: Math.PI / 2, nx: 1, nz: 0 },
+    { x: 10.16, z: -3.1, rotY: Math.PI / 2, nx: 1, nz: 0 },
+    { x: 10.16, z: 3.1, rotY: Math.PI / 2, nx: 1, nz: 0 },
+    { x: 10.16, z: 1.95, rotY: Math.PI / 2, nx: 1, nz: 0 },
+  ];
+  const pierSource = pierCount <= 2 ? singlePierOrder : doublePierOrder;
+  for (let i = 0; i < Math.min(pierCount, pierSource.length); i++) {
+    slots.push(pierSource[i]);
   }
   return slots;
 }
@@ -217,14 +240,11 @@ export function distributeArtworksByRoom(artworks: Artwork[]): Record<0 | 1 | 2,
 
 /**
  * Maps any placed artwork in the 3-room connected gallery to a strictly monotonic clockwise
- * perimeter coordinate `s` in `[0, 87)` (top-down view: +X East, +Z South):
+ * perimeter coordinate `s` (top-down view: +X East, +Z South):
  *
  *   Sála 1 North (W->E) -> East Portal -> Sála 3 North (W->E) -> Sála 3 East (N->S)
  *   -> Sála 3 South (E->W) -> East Portal -> Sála 1 South (E->W) -> West Portal
  *   -> Sála 2 South (E->W) -> Sála 2 West (S->N) -> Sála 2 North (W->E) -> West Portal -> Sála 1 North
- *
- * Walking in increasing `s` always advances in one continuous direction along the perimeter,
- * choosing the nearest adjacent artwork across every room portal without crossing rooms diagonally.
  */
 export function getGalleryPerimeterProgress(
   roomIndex: 0 | 1 | 2,
@@ -234,26 +254,26 @@ export function getGalleryPerimeterProgress(
   nz: number
 ): number {
   if (roomIndex === 0) {
-    if (nz > 0.5) return 0 + (x - -5); // 0..10: Sála 1 North (W->E)
-    if (nx < -0.5 && z < 0) return 10 + (z - -4); // 10..12.7: Sála 1 EN pier (N->S)
-    if (nx < -0.5 && z >= 0) return 42 + (z - 1.3); // 42..44.7: Sála 1 ES pier (N->S)
-    if (nz < -0.5) return 45 + (5 - x); // 45..55: Sála 1 South (E->W)
-    if (nx > 0.5 && z >= 0) return 55 + (4 - z); // 55..57.7: Sála 1 WS pier (S->N)
-    if (nx > 0.5 && z < 0) return 84 + (-1.3 - z); // 84..86.7: Sála 1 WN pier (S->N)
+    if (nz > 0.5) return 0 + (x - -10); // 0..20: Sála 1 North (W->E)
+    if (nx < -0.5 && z < 0) return 20 + (z - -4.5); // 20..23.2: Sála 1 EN pier (N->S)
+    if (nx < -0.5 && z >= 0) return 75 + (z - 1.3); // 75..78.2: Sála 1 ES pier (N->S)
+    if (nz < -0.5) return 79 + (10 - x); // 79..99: Sála 1 South (E->W)
+    if (nx > 0.5 && z >= 0) return 99 + (4.5 - z); // 99..102.2: Sála 1 WS pier (S->N)
+    if (nx > 0.5 && z < 0) return 155 + (-1.3 - z); // 155..158.2: Sála 1 WN pier (S->N)
   }
 
   if (roomIndex === 2) {
-    if (nx > 0.5 && z < 0) return 13 + (-1.3 - z); // 13..14.95: Sála 3 WN pier (S->N)
-    if (nz > 0.5) return 15 + (x - 5); // 15..24: Sála 3 North (W->E)
-    if (nx < -0.5) return 24 + (z - -3.25); // 24..30.5: Sála 3 East (N->S)
-    if (nz < -0.5) return 30.5 + (14 - x); // 30.5..39.5: Sála 3 South (E->W)
-    if (nx > 0.5 && z >= 0) return 39.5 + (3.25 - z); // 39.5..41.45: Sála 3 WS pier (S->N)
+    if (nx > 0.5 && z < 0) return 24 + (-1.3 - z); // 24..26.45: Sála 3 WN pier (S->N)
+    if (nz > 0.5) return 27 + (x - 10); // 27..45: Sála 3 North (W->E)
+    if (nx < -0.5) return 45 + (z - -3.75); // 45..52.5: Sála 3 East (N->S)
+    if (nz < -0.5) return 52.5 + (28 - x); // 52.5..70.5: Sála 3 South (E->W)
+    if (nx > 0.5 && z >= 0) return 70.5 + (3.75 - z); // 70.5..72.95: Sála 3 WS pier (S->N)
   }
 
-  // roomIndex === 1 (Sála 2)
-  if (nx < -0.5 && z >= 0) return 58 + (z - 1.3); // 58..60.2: Sála 2 ES pier (N->S)
-  if (nz < -0.5) return 60.5 + (-5 - x); // 60.5..67.5: Sála 2 South (E->W)
-  if (nx > 0.5) return 67.5 + (3.5 - z); // 67.5..74.5: Sála 2 West (S->N)
-  if (nz > 0.5) return 74.5 + (x - -12); // 74.5..81.5: Sála 2 North (W->E)
-  return 81.5 + (z - -3.5); // 81.5..83.7: Sála 2 EN pier (N->S)
+  // roomIndex === 1 (Sála 2: x in [-26, -10], z in [-4, 4])
+  if (nx < -0.5 && z >= 0) return 103 + (z - 1.3); // 103..105.7: Sála 2 ES pier (N->S)
+  if (nz < -0.5) return 106 + (-10 - x); // 106..122: Sála 2 South (E->W)
+  if (nx > 0.5) return 122 + (4.0 - z); // 122..130: Sála 2 West (S->N)
+  if (nz > 0.5) return 130 + (x - -26); // 130..146: Sála 2 North (W->E)
+  return 146 + (z - -4.0); // 146..148.7: Sála 2 EN pier (N->S)
 }

@@ -62,9 +62,9 @@ interface PlacedArtworkNode {
 }
 
 const ROOM_CENTERS: Record<0 | 1 | 2, { x: number; z: number; yaw: number }> = {
-  0: { x: 0, z: 1.5, yaw: 0 }, // Sála 1: Central Hall (10m x 8m)
-  1: { x: -8.5, z: 0.8, yaw: 0 }, // Sála 2: West Intimate Wing (7m x 7m)
-  2: { x: 9.5, z: 0.8, yaw: 0 }, // Sála 3: East Skylight Wing (9m x 6.5m)
+  0: { x: 0, z: 1.5, yaw: 0 }, // Sála 1: Central Hall (20m x 9m)
+  1: { x: -18, z: 0.8, yaw: 0 }, // Sála 2: West Intimate Wing (16m x 8m)
+  2: { x: 19, z: 0.8, yaw: 0 }, // Sála 3: East Skylight Wing (18m x 7.5m)
 };
 
 // Smooth quintic ease-in-out ("rozbeh a dobeh")
@@ -160,12 +160,12 @@ function createGalleryFloorTextures(): {
   diffuse.colorSpace = THREE.SRGBColorSpace;
   diffuse.wrapS = THREE.RepeatWrapping;
   diffuse.wrapT = THREE.RepeatWrapping;
-  diffuse.repeat.set(10, 4);
+  diffuse.repeat.set(20, 5);
 
   const bump = new THREE.CanvasTexture(bumpCanvas);
   bump.wrapS = THREE.RepeatWrapping;
   bump.wrapT = THREE.RepeatWrapping;
-  bump.repeat.set(10, 4);
+  bump.repeat.set(20, 5);
 
   return { diffuse, bump };
 }
@@ -1214,15 +1214,18 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
     hemiLight.position.set(0, 4.2, 0);
     scene.add(hemiLight);
 
-    // Three warm ceiling room fill lights (one per hall) + 1 dynamic focus SpotLight
+    // Warm ceiling room fill lights (two per hall) + 1 dynamic focus SpotLight
     const hallLights: [number, number][] = [
-      [0, 0],
-      [-8.5, 0],
-      [9.5, 0],
+      [-4.8, 0],
+      [4.8, 0],
+      [-21.5, 0],
+      [-14.5, 0],
+      [14.5, 0],
+      [23.0, 0],
     ];
     const hallPointLights: THREE.PointLight[] = [];
     hallLights.forEach(([lx, lz]) => {
-      const pLight = new THREE.PointLight(0xfff4df, 18, 16, 1.35);
+      const pLight = new THREE.PointLight(0xfff4df, 16, 20, 1.35);
       pLight.position.set(lx, 3.8, lz);
       scene.add(pLight);
       hallPointLights.push(pLight);
@@ -1343,52 +1346,52 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
       }
     };
 
-    // Continuous Textured Parquet Floor & Ceiling
-    const floorMesh = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(30, 12)), floorMat);
+    // Continuous Textured Parquet Floor & Ceiling (covers x in [-26..28], z in [-4.5..4.5])
+    const floorMesh = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(60, 14)), floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
     floorMesh.position.set(1, 0, 0);
     floorMesh.receiveShadow = true;
     scene.add(floorMesh);
 
-    const ceilingMesh = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(30, 12)), ceilingMat);
+    const ceilingMesh = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(60, 14)), ceilingMat);
     ceilingMesh.rotation.x = Math.PI / 2;
     ceilingMesh.position.set(1, wallH, 0);
     scene.add(ceilingMesh);
 
-    // --- SÁLA 1 (Central Hall: x in [-5, 5], z in [-4, 4]) ---
-    addWallSegment(0, wallH / 2, -4, 10.2, wallH, wallT);
-    addWallSegment(0, wallH / 2, 4, 10.2, wallH, wallT);
+    // --- SÁLA 1 (Central Hall: x in [-10, 10], z in [-4.5, 4.5]) ---
+    addWallSegment(0, wallH / 2, -4.5, 20.2, wallH, wallT);
+    addWallSegment(0, wallH / 2, 4.5, 20.2, wallH, wallT);
 
-    // West Portal (x = -5) to Sála 2
-    addWallSegment(-5, wallH / 2, -2.65, wallT, wallH, 2.7);
-    addWallSegment(-5, wallH / 2, 2.65, wallT, wallH, 2.7);
-    addWallSegment(-5, 3.7, 0, wallT, 1.0, 2.6, false);
+    // West Portal (x = -10) to Sála 2
+    addWallSegment(-10, wallH / 2, -2.9, wallT, wallH, 3.2);
+    addWallSegment(-10, wallH / 2, 2.9, wallT, wallH, 3.2);
+    addWallSegment(-10, 3.7, 0, wallT, 1.0, 2.6, false);
 
-    // East Portal (x = +5) to Sála 3
-    addWallSegment(5, wallH / 2, -2.65, wallT, wallH, 2.7);
-    addWallSegment(5, wallH / 2, 2.65, wallT, wallH, 2.7);
-    addWallSegment(5, 3.7, 0, wallT, 1.0, 2.6, false);
+    // East Portal (x = +10) to Sála 3
+    addWallSegment(10, wallH / 2, -2.9, wallT, wallH, 3.2);
+    addWallSegment(10, wallH / 2, 2.9, wallT, wallH, 3.2);
+    addWallSegment(10, 3.7, 0, wallT, 1.0, 2.6, false);
 
-    // --- SÁLA 2 (Komorná sála — West Wing: x in [-12, -5], z in [-3.5, 3.5]) ---
-    addWallSegment(-8.5, wallH / 2, -3.5, 7.2, wallH, wallT);
-    addWallSegment(-8.5, wallH / 2, 3.5, 7.2, wallH, wallT);
-    addWallSegment(-12, wallH / 2, 0, wallT, wallH, 7.2);
+    // --- SÁLA 2 (Komorná sála — West Wing: x in [-26, -10], z in [-4.0, 4.0]) ---
+    addWallSegment(-18, wallH / 2, -4.0, 16.2, wallH, wallT);
+    addWallSegment(-18, wallH / 2, 4.0, 16.2, wallH, wallT);
+    addWallSegment(-26, wallH / 2, 0, wallT, wallH, 8.2);
 
-    // --- SÁLA 3 (Svetelná galéria — East Wing: x in [5, 14], z in [-3.25, 3.25]) ---
-    addWallSegment(9.5, wallH / 2, -3.25, 9.2, wallH, wallT);
-    addWallSegment(9.5, wallH / 2, 3.25, 9.2, wallH, wallT);
-    addWallSegment(14, wallH / 2, 0, wallT, wallH, 6.7);
+    // --- SÁLA 3 (Svetelná galéria — East Wing: x in [10, 28], z in [-3.75, 3.75]) ---
+    addWallSegment(19, wallH / 2, -3.75, 18.2, wallH, wallT);
+    addWallSegment(19, wallH / 2, 3.75, 18.2, wallH, wallT);
+    addWallSegment(28, wallH / 2, 0, wallT, wallH, 7.7);
 
     // Overhead Skylight Louvers in Sála 3
     const skylightFrame = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(6.2, 0.08, 2.8)),
+      trackGeo(new THREE.BoxGeometry(12.2, 0.08, 3.1)),
       emissiveCoveMat
     );
-    skylightFrame.position.set(9.5, wallH - 0.03, 0);
+    skylightFrame.position.set(19, wallH - 0.03, 0);
     scene.add(skylightFrame);
-    for (let lx = 6.8; lx <= 12.2; lx += 0.6) {
+    for (let lx = 13.4; lx <= 24.6; lx += 0.8) {
       const louver = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.05, 0.16, 2.75)),
+        trackGeo(new THREE.BoxGeometry(0.05, 0.16, 3.05)),
         wallMat
       );
       louver.position.set(lx, wallH - 0.08, 0);
@@ -1420,9 +1423,12 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
       legR.position.set(bx + length * 0.36, 0.205, bz);
       scene.add(legR);
     };
-    addGalleryBench(0, 0.2, 2.4);
-    addGalleryBench(-8.5, 0.0, 1.6);
-    addGalleryBench(9.5, 0.0, 2.3);
+    addGalleryBench(-4.2, 0.2, 2.6);
+    addGalleryBench(4.2, 0.2, 2.6);
+    addGalleryBench(-21.5, 0.0, 2.2);
+    addGalleryBench(-14.5, 0.0, 2.2);
+    addGalleryBench(15.5, 0.0, 2.4);
+    addGalleryBench(22.5, 0.0, 2.4);
 
     // Ceiling Lighting Tracks
     const addCeilingTrackSystem = (cx: number, rx: number, rz: number) => {
@@ -1440,9 +1446,9 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
       trackSouth.position.set(cx, wallH - 0.06, rz - 1.15);
       scene.add(trackSouth);
     };
-    addCeilingTrackSystem(0, 8.2, 4.0);
-    addCeilingTrackSystem(-8.5, 5.4, 3.5);
-    addCeilingTrackSystem(9.5, 7.2, 3.25);
+    addCeilingTrackSystem(0, 17.6, 4.5);
+    addCeilingTrackSystem(-18, 13.8, 4.0);
+    addCeilingTrackSystem(19, 15.6, 3.75);
 
     // ========================================================================
     // 3. STANDING VISITOR SILHOUETTES (Subtle, Low-Contrast Gallery Silhouettes)
@@ -1474,16 +1480,16 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
     );
 
     const visitorConfigurations = [
-      // Sála 1: Visitor admiring North wall painting + pair near bench
-      { x: -2.3, z: -1.75, rotY: 0.08, scale: 1.0, mat: visitorMatPrimary },
-      { x: 1.85, z: -1.65, rotY: -0.18, scale: 0.96, mat: visitorMatSecondary },
-      { x: 1.5, z: 1.45, rotY: Math.PI + 0.22, scale: 1.02, mat: visitorMatPrimary },
-      // Sála 2: Visitor admiring small series
-      { x: -9.4, z: -1.45, rotY: 0.12, scale: 0.97, mat: visitorMatSecondary },
-      { x: -9.8, z: 0.4, rotY: Math.PI / 2, scale: 1.01, mat: visitorMatPrimary },
-      // Sála 3: Visitor in skylight wing
-      { x: 8.2, z: -1.25, rotY: -0.1, scale: 0.99, mat: visitorMatSecondary },
-      { x: 11.6, z: 0.35, rotY: -Math.PI / 2 + 0.1, scale: 1.03, mat: visitorMatPrimary },
+      // Sála 1: Visitors admiring works across the main hall
+      { x: -4.5, z: -2.0, rotY: 0.08, scale: 1.0, mat: visitorMatPrimary },
+      { x: 3.8, z: -1.9, rotY: -0.18, scale: 0.96, mat: visitorMatSecondary },
+      { x: 1.8, z: 1.8, rotY: Math.PI + 0.22, scale: 1.02, mat: visitorMatPrimary },
+      // Sála 2: Visitors in the intimate wing
+      { x: -21.0, z: -1.65, rotY: 0.12, scale: 0.97, mat: visitorMatSecondary },
+      { x: -15.2, z: 1.45, rotY: Math.PI - 0.2, scale: 1.01, mat: visitorMatPrimary },
+      // Sála 3: Visitors in the skylight wing
+      { x: 15.5, z: -1.55, rotY: -0.1, scale: 0.99, mat: visitorMatSecondary },
+      { x: 23.5, z: 0.65, rotY: -Math.PI / 2 + 0.1, scale: 1.03, mat: visitorMatPrimary },
     ];
 
     const animatedVisitors: { group: THREE.Group; phase: number; baseRotY: number }[] = [];
@@ -2170,9 +2176,9 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
       // Keep horizontal coordinates safely inside the room while preserving exact artwork center Y
       const savedY = camPos.y;
       const wallMargin = 0.42;
-      camPos.x = Math.max(-12 + wallMargin, Math.min(14 - wallMargin, camPos.x));
+      camPos.x = Math.max(-26 + wallMargin, Math.min(28 - wallMargin, camPos.x));
       const maxZ =
-        camPos.x < -5 ? 3.5 - wallMargin : camPos.x > 5 ? 3.25 - wallMargin : 4.0 - wallMargin;
+        camPos.x < -10 ? 4.0 - wallMargin : camPos.x > 10 ? 3.75 - wallMargin : 4.5 - wallMargin;
       camPos.z = Math.max(-maxZ, Math.min(maxZ, camPos.z));
       camPos.y = savedY;
 
@@ -2392,33 +2398,33 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
       const portalHalfClear = 0.88; // doorway half-width (1.3m) minus clearance (0.42m)
       const portalWallHalf = 0.54; // wall half-thickness (0.12m) plus clearance (0.42m)
 
-      pos.x = Math.max(-12 + margin, Math.min(14 - margin, pos.x));
+      pos.x = Math.max(-26 + margin, Math.min(28 - margin, pos.x));
 
-      // Prevent passing through West (-5) and East (+5) partition walls outside doorways
+      // Prevent passing through West (-10) and East (+10) partition walls outside doorways
       if (Math.abs(pos.z) > portalHalfClear) {
         if (prevX !== undefined) {
-          if (prevX <= -5 && pos.x > -5 - portalWallHalf) pos.x = -5 - portalWallHalf;
-          else if (prevX >= -5 && pos.x < -5 + portalWallHalf) pos.x = -5 + portalWallHalf;
+          if (prevX <= -10 && pos.x > -10 - portalWallHalf) pos.x = -10 - portalWallHalf;
+          else if (prevX >= -10 && pos.x < -10 + portalWallHalf) pos.x = -10 + portalWallHalf;
 
-          if (prevX <= 5 && pos.x > 5 - portalWallHalf) pos.x = 5 - portalWallHalf;
-          else if (prevX >= 5 && pos.x < 5 + portalWallHalf) pos.x = 5 + portalWallHalf;
+          if (prevX <= 10 && pos.x > 10 - portalWallHalf) pos.x = 10 - portalWallHalf;
+          else if (prevX >= 10 && pos.x < 10 + portalWallHalf) pos.x = 10 + portalWallHalf;
         } else {
-          if (Math.abs(pos.x + 5) < portalWallHalf) {
-            pos.x = pos.x < -5 ? -5 - portalWallHalf : -5 + portalWallHalf;
+          if (Math.abs(pos.x + 10) < portalWallHalf) {
+            pos.x = pos.x < -10 ? -10 - portalWallHalf : -10 + portalWallHalf;
           }
-          if (Math.abs(pos.x - 5) < portalWallHalf) {
-            pos.x = pos.x < 5 ? 5 - portalWallHalf : 5 + portalWallHalf;
+          if (Math.abs(pos.x - 10) < portalWallHalf) {
+            pos.x = pos.x < 10 ? 10 - portalWallHalf : 10 + portalWallHalf;
           }
         }
       }
 
       // If inside a doorway x-band, keep z within the doorway opening so camera doesn't clip doorframe
-      if (Math.abs(pos.x + 5) < portalWallHalf || Math.abs(pos.x - 5) < portalWallHalf) {
+      if (Math.abs(pos.x + 10) < portalWallHalf || Math.abs(pos.x - 10) < portalWallHalf) {
         pos.z = Math.max(-portalHalfClear, Math.min(portalHalfClear, pos.z));
       }
 
-      // Per-room Z bounds (Sála 2: ±3.5, Sála 1: ±4.0, Sála 3: ±3.25)
-      const maxZ = pos.x < -5 ? 3.5 - margin : pos.x > 5 ? 3.25 - margin : 4.0 - margin;
+      // Per-room Z bounds (Sála 2: ±4.0, Sála 1: ±4.5, Sála 3: ±3.75)
+      const maxZ = pos.x < -10 ? 4.0 - margin : pos.x > 10 ? 3.75 - margin : 4.5 - margin;
       pos.z = Math.max(-maxZ, Math.min(maxZ, pos.z));
       pos.y = visitorHeightMRef.current;
     };
@@ -3095,8 +3101,8 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
         camPosRef.current = { x: baseCamPos.x, z: baseCamPos.z };
         setHudCamPose({ x: baseCamPos.x, z: baseCamPos.z, yaw: currentYaw });
 
-        if (baseCamPos.x < -5.1) setActiveRoom(1);
-        else if (baseCamPos.x > 5.1) setActiveRoom(2);
+        if (baseCamPos.x < -10.1) setActiveRoom(1);
+        else if (baseCamPos.x > 10.1) setActiveRoom(2);
         else setActiveRoom(0);
       }
 
@@ -3146,10 +3152,10 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
     };
   }, [placedNodes, initialRoomIndex, initialArtworkId, initialAutoTour, handleWalkToArtwork]);
 
-  // Convert 3D world (x in [-13..15], z in [-5..5]) to 2D SVG Minimap coordinates (280 x 110)
+  // Convert 3D world (x in [-27..29], z in [-5.5..5.5]) to 2D SVG Minimap coordinates (280 x 110)
   const worldToMinimap = (wx: number, wz: number) => {
-    const svgX = ((wx + 13) / 28) * 280;
-    const svgY = ((wz + 5) / 10) * 110;
+    const svgX = ((wx + 27) / 56) * 280;
+    const svgY = ((wz + 5.5) / 11) * 110;
     return { svgX, svgY };
   };
 
@@ -3803,10 +3809,10 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
         >
           {/* Sála 2 (West Wing) */}
           <rect
-            x={10}
-            y={16.5}
-            width={70}
-            height={77}
+            x={5}
+            y={15}
+            width={80}
+            height={80}
             fill={activeRoom === 1 ? '#EAE8E0' : '#FFFFFF'}
             stroke="#18181B"
             strokeWidth={1.5}
@@ -3824,10 +3830,10 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
 
           {/* Sála 1 (Central Hall) */}
           <rect
-            x={80}
-            y={11}
+            x={85}
+            y={10}
             width={100}
-            height={88}
+            height={90}
             fill={activeRoom === 0 ? '#EAE8E0' : '#FFFFFF'}
             stroke="#18181B"
             strokeWidth={1.5}
@@ -3835,7 +3841,7 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
             onClick={() => handleWalkToRoom(0)}
           />
           <text
-            x={130}
+            x={135}
             y={58}
             textAnchor="middle"
             className="text-[8px] font-mono fill-[#71717A] pointer-events-none"
@@ -3845,10 +3851,10 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
 
           {/* Sála 3 (East Wing) */}
           <rect
-            x={180}
-            y={19.25}
+            x={185}
+            y={17.5}
             width={90}
-            height={71.5}
+            height={75}
             fill={activeRoom === 2 ? '#EAE8E0' : '#FFFFFF'}
             stroke="#18181B"
             strokeWidth={1.5}
@@ -3856,7 +3862,7 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
             onClick={() => handleWalkToRoom(2)}
           />
           <text
-            x={225}
+            x={230}
             y={58}
             textAnchor="middle"
             className="text-[8px] font-mono fill-[#71717A] pointer-events-none"
@@ -3865,8 +3871,8 @@ export const ThreeGalleryRoom: React.FC<ThreeGalleryRoomProps> = ({
           </text>
 
           {/* Portals */}
-          <line x1={80} y1={41} x2={80} y2={69} stroke="#F8F8F6" strokeWidth={3} />
-          <line x1={180} y1={41} x2={180} y2={69} stroke="#F8F8F6" strokeWidth={3} />
+          <line x1={85} y1={42} x2={85} y2={68} stroke="#F8F8F6" strokeWidth={3} />
+          <line x1={185} y1={42} x2={185} y2={68} stroke="#F8F8F6" strokeWidth={3} />
 
           {/* Artwork Wall Markers */}
           {placedNodes.map((node) => {

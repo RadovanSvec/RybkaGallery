@@ -56,7 +56,7 @@ export function generateProceduralArtworkDataUrl(
   if (artwork.category === 'photography') {
     renderFineArtPhotography(ctx, width, height, preset, rng);
   } else {
-    renderPlatenkoAcrylicPainting(ctx, width, height, preset, rng);
+    renderAcrylicPainting(ctx, width, height, preset, rng);
   }
 
   const quality = resolution === 'hires' ? 0.92 : 0.86;
@@ -65,14 +65,14 @@ export function generateProceduralArtworkDataUrl(
   return dataUrl;
 }
 
-function renderPlatenkoAcrylicPainting(
+function renderAcrylicPainting(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
   preset: string,
   rng: () => number
 ) {
-  // Palettes inspired by @platenko.akryl (Chromodynamics, Electromagic, Súlad, Horizont udalostí)
+  // Rich abstract acrylic fallback palettes
   let bgColors = ['#0B0F19', '#1E1B4B', '#7F1D1D', '#F97316'];
   let accentGlow = '#FF4D4D';
   let stringColor = '#FFE4E6';

@@ -74,9 +74,7 @@ export const WallARViewer: React.FC<WallARViewerProps> = ({
 
   // Generate QR code for deep link /?profil={profileId}&dielo={id}&ar=1
   useEffect(() => {
-    const isLocal =
-      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const baseOrigin = isLocal ? 'https://gallery.trusik.link' : window.location.origin;
+    const baseOrigin = window.location.origin;
     const url = new URL(baseOrigin + window.location.pathname);
     url.searchParams.set('profil', artwork.profileId);
     url.searchParams.set('dielo', artwork.id);

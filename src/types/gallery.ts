@@ -49,6 +49,8 @@ export interface Profile {
   authorName: string;
   bio: string;
   instagramUrl: string;
+  behanceUrl?: string;
+  websiteUrl?: string;
   contactEmail: string;
   defaultMounting: MountingType;
   defaultCategory: ArtworkCategory;
@@ -93,21 +95,21 @@ export const ROOM_DEFINITIONS: {
     index: 0,
     name: 'Sála 1 — Vstupná sála (Hlavná expozícia)',
     shortName: 'Sála 1',
-    subtitle: 'Hlavná expozícia & ústredné diela',
-    dimensionsLabel: '10,0 × 8,0 m • strop 4,2 m',
+    subtitle: 'Botanické fotokoláže & prírodné zrkadlenia',
+    dimensionsLabel: '20,0 × 9,0 m • strop 4,2 m',
   },
   {
     index: 1,
-    name: 'Sála 2 — Komorná sála (Menšie formáty & série)',
+    name: 'Sála 2 — Komorná sála (Kresby, maľba & štúdie)',
     shortName: 'Sála 2',
-    subtitle: 'Komorné formáty, štúdie a ucelené série',
-    dimensionsLabel: '7,0 × 7,0 m • strop 4,2 m',
+    subtitle: 'Kresby na papieri, akryl & kombinované techniky',
+    dimensionsLabel: '16,0 × 8,0 m • strop 4,2 m',
   },
   {
     index: 2,
-    name: 'Sála 3 — Svetelná galéria (Veľké formáty)',
+    name: 'Sála 3 — Svetelná galéria (Voda, svetlo & cykly)',
     shortName: 'Sála 3',
-    subtitle: 'Veľkoformátové diela so stropným svetlíkom',
-    dimensionsLabel: '9,0 × 6,5 m • strop 4,2 m',
+    subtitle: 'Svetelné kompozície & cykly so stropným svetlíkom',
+    dimensionsLabel: '18,0 × 7,5 m • strop 4,2 m',
   },
 ];

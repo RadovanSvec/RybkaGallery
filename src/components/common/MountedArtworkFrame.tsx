@@ -91,6 +91,7 @@ export const MountedArtworkFrame: React.FC<MountedArtworkFrameProps> = ({
           <img
             src={imgSrc}
             alt={artwork.title}
+            loading="lazy"
             onError={handleImgError}
             className="w-full h-full object-cover block"
             draggable={false}
@@ -118,6 +119,7 @@ export const MountedArtworkFrame: React.FC<MountedArtworkFrameProps> = ({
       <img
         src={imgSrc}
         alt={artwork.title}
+        loading="lazy"
         onError={handleImgError}
         className="w-full h-full object-cover block"
         draggable={false}
